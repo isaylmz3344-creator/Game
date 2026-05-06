@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Siber Kacis Oyunu</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+            <style>
+                    body { margin: 0; background: #000; overflow: hidden; font-family: monospace; }
+                            canvas { display: block; background: #050505; }
+                                    #ui { position: absolute; top: 10px; left: 10px; color: #0f0; font-size: 20px; pointer-events: none; }
+                                        </style>
+                                        </head>
+                                        <body>
+                                            <div id="ui">SKOR: 0</div>
+                                                <canvas id="gameCanvas"></canvas>
+
+                                                <script>
+                                                    const canvas = document.getElementById('gameCanvas');
+                                                        const ctx = canvas.getContext('2d');
+                                                            const ui = document.getElementById('ui');
+
+                                                                canvas.width = window.innerWidth;
+                                                                    canvas.height = window.innerHeight;
+
+                                                                        let score = 0;
+                                                                            let player = { x: canvas.width / 2, y: canvas.height - 80, size: 30, color: '#0f0' };
+                                                                                let enemies = [];
+                                                                                    let gameOver = false;
+
+                                                                                        // Hareket Kontrolü (Dokunmatik ve Fare)
+                                                                                            function move(e) {
+                                                                                                        let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                                                                                                                player.x = clientX - player.size / 2;
+                                                                                            }
+                                                                                                window.addEventListener('touchmove', move);
+                                                                                                    window.addEventListener('mousemove', move);
+
+                                                                                                        function createEnemy() {
+                                                                                                                    if (gameOver) return;
+                                                                                                                            enemies.push({
+                                                                                                                                            x: Math.random() * (canvas.width - 20),
+                                                                                                                                                        y: -20,
+                                                                                                                                                                    size: 20 + Math.random() * 20,
+                                                                                                                                                                                speed: 3 + Math.random() * 5
+                                                                                                                            });
+                                                                                                                                    setTimeout(createEnemy, 500);
+                                                                                                        }
+
+                                                                                                            function update() {
+                                                                                                                        if (gameOver) return;
+                                                                                                                                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                                                                                                                                        // Oyuncu
+                                                                                                                                                ctx.fillStyle = player.color;
+                                                                                                                                                        ctx.fillRect(player.x, player.y, player.size, player.size);
+
+                                                                                                                                                                // Düşmanlar
+                                                                                                                                                                        enemies.forEach((enemy, index) => {
+                                                                                                                                                                                        enemy.y += enemy.speed;
+                                                                                                                                                                                                    ctx.fillStyle = '#f00';
+                                                                                                                                                                                                                ctx.fillRect(enemy.x, enemy.y, enemy.size, enemy.size);
+
+                                                                                                                                                                                                                            // Çarpışma Testi
+                                                                                                                                                                                                                                        if (player.x < enemy.x + enemy.size &&
+                                                                                                                                                                                                                                                        player.x + player.size > enemy.x &&
+                                                                                                                                                                                                                                                                        player.y < enemy.y + enemy.size &&
+                                                                                                                                                                                                                                                                                        player.y + player.size > enemy.y) {
+                                                                                                                                                                                                                                                                                                            gameOver = true;
+                                                                                                                                                                                                                                                                                                                            alert("SİSTEM ÇÖKTÜ! SKORUN: " + score);
+                                                                                                                                                                                                                                                                                                                                            location.reload();
+                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                    if (enemy.y > canvas.height) {
+                                                                                                                                                                                                                                                                                                                        enemies.splice(index, 1);
+                                                                                                                                                                                                                                                                                                                                        score++;
+                                                                                                                                                                                                                                                                                                                                                        ui.innerHTML = "SKOR: " + score;
+                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                        });
+                                                                                                                                                                                requestAnimationFrame(update);
+                                                                                                            }
+
+                                                                                                                createEnemy();
+                                                                                                                    update();
+                                                                                                                    </script>
+                                                                                                                    </body>
+                                                                                                                    </html>
+                                                                                                                    
+                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                        })
+                                                                                                            }
+                                                                                                                            })
+                                                                                                        }
+                                                                                            }
